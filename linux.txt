@@ -1,0 +1,83 @@
+# A python script to collect forensic artifacts on Linux systems
+
+#Name:      Dana Nguyen
+#Course:    IT 432
+#Semester:  Spring 2026
+#Assignment Due: 03/24/2026
+
+import os
+import time
+
+start_time = time.ctime()   
+print('Script Start Time: ', start_time, '\n')
+
+os.system('echo "Script Start Time" >> case_info.txt') #sends label to file
+os.system('date >> case_info.txt') #collects date and time
+
+os.system('echo "IP address information" >> IP_address.txt') #send label to file
+os.system('ifconfig >> IP_address.txt') #collects IP address
+
+os.system('echo "ARP Cache" >> arp.txt') #send label to file
+os.system('arp -a >> arp.txt') #collects ARP table
+
+os.system('echo "Routing Table" >> routing_table.txt') #send label to file
+os.system('netstat -rn >> routing_table.txt') #collect routing table 
+
+os.system('echo "Running Processes" >> processes.txt') #sends label to file
+os.system('ps -ef >> processes.txt') #collects all processes
+
+os.system('echo "Running Services" >> services.txt') #send label to file
+os.system('ps -au >> services.txt') #collects running services
+
+os.system('echo "Open Files" >> files.txt') #sends label to file
+os.system('lsof -n >> files.txt 2>/dev/null') #collects all open files
+
+os.system('echo "Open Ports" >> ports.txt') #sends label to file
+os.system('netstat -anp >> ports.txt') #collects all open ports
+
+os.system('echo "Logged On Users" >> user.txt') #sends label to file
+os.system('w >> user.txt') #collects all logged on user
+
+os.system('echo "Command History" >> cmd_history.txt') #sends label to file
+os.system('cat /usr/bin/last >> cmd_history.txt') #collects all command history
+
+os.system('echo "Connected USB Devices" >> usb_devices.txt') #sends label to file 
+os.system('lsusb >> usb_devices.txt') #collects all of the usb devices plugged into system
+
+os.system('echo "User Accounts" >> user_accounts.txt') #sends label to file
+os.system('cat /etc/passwd >> user_accounts.txt') #collects all of the user accounts
+
+os.system('echo "Scheduled Tasks" >> scheduled_task.txt') #sends label to file
+os.system('crontab -l >> scheduled_task.txt') #collects schedule task
+
+os.system('echo "Directory Listing" >> dir_listing.txt') #sends label to file
+os.system('ls -alu >> dir_listing.txt') #collects directory listing
+
+os.system('echo "System Configuration" >> sys_config.txt') #sends label to file
+os.system('lscpu >> sys_config.txt') #collects system config
+
+os.system('echo "Environment Variables" >> env_vars.txt') #sends label to file
+os.system('env >> env_vars.txt') #collects environment variables
+
+os.system('echo "OS and Kernel Information" >> os_kernel.txt') #sends label to file
+os.system('uname -a >> os_kernel.txt') #collects OS and Kernel Information
+
+os.system('echo "Event Logs" >> event_logs.txt') #sends label to file 
+os.system('cat /var/log/syslog >> event_logs.txt') #collects system log
+os.system('cat /var/log/auth.log >> event_logs.txt') #collects auth logs
+os.system('cat /var/log/dmesg >> event_logs.txt') #collects kernel log
+
+os.system('echo "Login History" >> history.txt') #sends label to file
+os.system('cat /home/dana/Desktop/history >> history.txt') #collects log history information
+
+os.system('echo "Disk Information" >> disk_info.txt') #sends label to file 
+os.system('fdisk -l >> disk_info.txt') #collects disk
+os.system('mount >> disk_info.txt') #collects mount 
+
+os.system('echo "Script End Time" >> case_info.txt') #sends label to file
+os.system('date >> case_info.txt') #collects the end time
+
+end_time = time.ctime()
+print('Script End Time: ',end_time)
+
+

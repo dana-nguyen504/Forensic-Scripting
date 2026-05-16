@@ -1,0 +1,129 @@
+@echo off
+
+REM This is a batch file
+
+REM Name: Dana 
+REM Course: IT 432
+REM Semester: Spring 2026
+REM Assignment due: 02/28/2026
+
+REM During this assignment I had two issues with running.
+REM The "query user" command was not supported on my windows 11,
+REM so the Logged On Users section, I had used the alternative with Sysinternals (PSLoggedon)
+REM For event log, I was unable to run "WEVTUTIL exportlog" as it is not supported on my System
+REM However, when running my script through command it works fine.
+
+
+REM Displays the script start time to the console
+echo script start time %time% %date%
+
+REM Records the script start time to the case info file
+echo start time >> case_info.txt
+echo %time% %date% >> case_info.txt
+
+REM Collects all of the IP configs details including the MAC addresses
+REM DCHP status, DNS servers, and adapters info with the /all
+REM IP Address
+echo IP Address >> IP_Address.txt
+ipconfig /all >> IP_Address.txt
+
+REM Captures all of the local DNS resolver cache which shows recently
+REM DNS Cache
+echo DNS Cache >> DNS_Cache.txt
+ipconfig /displaydns >> DNS_Cache.txt
+
+REM Dumps all of the Address Resolution Protocol mache which maps
+REM IP addresses to MAC addresses on the local network
+REM ARP Cache
+echo Arp cache >> Arp.txt
+arp /a >> Arp.txt
+
+REM Retrieve the routing table to show how network traffic is directed
+REM Routing Table
+echo Routing Table >> Routing_Table.txt
+netstat -rn >> Routing_Table.txt
+
+REM List all currently running processes, including process IDs 
+REM Running Processes
+echo Running Processes >> Running_Processes.txt
+tasklist >> Running_Processes.txt
+
+REM Enumerate all active Windows services, this is helpful
+REM for dectecting any type of malicious services running on the system 
+REM Running Services
+echo Running Services >> Running_Services.txt
+net start >> Running_Services.txt
+
+REM Display all active and listening network connections and open ports
+REM using the all flag and the numeric, it helps with detecting
+REM any unauthorized connections
+REM Open Ports
+echo Open Ports >> Open_Ports.txt
+netstat -an >> Open_Ports.txt
+
+REM Display the NetBIOS name cache which shows recently resolved NetBios names
+REM This can be helpful for identifying local network activity 
+REM NetBios Cache
+echo NetBios Cache >> NetBios_Cache.txt
+nbtstat -c >> NetBios_Cache.txt
+
+REM Retrieve the command history from the current session using doskey
+REM Command History
+echo Command History >> Command_History.txt
+doskey /history >> Command_History.txt
+
+REM Record the system's current time zone setting
+REM Time Zones
+echo Time Zones >> Time_Zones.txt
+tzutil /g >> Time_Zones.txt
+
+REM List all local user accounts on the system 
+REM This can be useful when it comes to identifying unauthorized accounts
+REM User Accounts
+echo User Accounts >> User_Accounts.txt
+net user >> User_Accounts.txt
+
+REM List all scheduled tasks which could be used for persistence from malware
+REM Scheduled Tasks
+echo Scheduled Tasks >> Scheduled_Tasks.txt
+schtasks >> Scheduled_Tasks.txt
+
+REM Perform a full recursive directory listing of the C: drive
+REM Directory Listings
+echo Directory Listings >> Directory_Listing.txt
+dir c:/s >> Directory_Listing.txt
+
+REM Collect detailed system information including OS version, hotfixes,
+REM hardware specs, and network configuration via systeminfo
+REM System Configuration
+echo System Configuration >> System_Configuration.txt
+systeminfo >> System_Configuration.txt
+
+REM Dump all current environment variables — reveals system paths,
+REM user profile locations, and potentially sensitive configuration data
+REM Environment Variables
+echo Environment Variables >> Environment_Variables.txt
+set >> Environment_Variables.txt
+
+REM Log currently logged-on users for session documentation
+REM Logged On Users
+echo Logged On Users >> Logged_On_Users.txt
+psloggedon >> Logged_On_Users.txt
+
+REM Query all open files on the system
+REM Open Files
+echo Open Files >> Open_Files.txt
+openfiles /Query >> Open_Files.txt
+
+REM Placeholder for event log collection
+REM Event Logs
+echo Event Logs >> Event_Logs.txt
+
+
+REM Script end time 
+echo end time >> case_info.txt
+echo %time% %date% >> case_info.txt
+
+
+echo.
+echo script end time %time% %date%

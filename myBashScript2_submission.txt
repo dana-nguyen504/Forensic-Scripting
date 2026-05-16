@@ -1,0 +1,135 @@
+#!/bin/bash
+
+#This is my first bash script
+
+#Name:		Dana Nguyen
+#Course:	IT 432
+#Semester: 	Spring 2026
+#Assignment Due:03/21/2026
+
+#Captures the date and time when the script is ran
+dateandtime=$(date)
+
+####----Script Start Time----####
+#Puts the start time into case_info.txt
+echo Script start time: $dateandtime
+echo Script start time:$dateandtime >> case_info.txt
+
+####----IP Address Information----####
+#Collects network interface details; IP and MAC addresses
+echo IP Adress INformation >> IPaddy.txt
+ifconfig >> IPaddy.txt
+
+####----Arp Cache----####
+#Display Arp showing the IP-to-MAC address mapping on the network
+echo Arp Cache >> Arp.txt
+arp -a >> Arp.txt
+
+####----Routing Information----####
+#Collect the system routing, showing network routes
+echo Routing Information >> route.txt
+netstat -rn >> route.txt
+
+####----Running Processes----####
+#Listing all of the current processes that are running with full detail
+echo Running Processes >> processes.txt
+ps -ef >> processes.txt
+
+####----Running Services----####
+#List all of the active services the user is running 
+echo Running Services >> services.txt
+ps -au >> services.txt
+
+####----Open Files----####
+#Listing all of the files that are currently open by any process 
+echo Open Files >> openfiles.txt
+lsof -n 2>/dev/null >> openfiles.txt
+
+####----Open Ports----####
+#Display all open network ports and there processes
+echo Open Ports >> openports.txt
+netstat -anp >> openports.txt
+
+####----Logged On Users----####
+#Showing all users that are currently logged into the system 
+echo Logged On Users >> users.txt
+w >> users.txt
+
+####----Command History----####
+#Capture commands stored in the current shell memory
+echo Command History >> history.txt
+history >> history.txt
+
+####----Connected Devices----####
+#List all USB devices currently connected to the system
+echo Connected Devices >> usb.txt
+lsusb >> usb.txt
+
+####----Time Zone Information----####
+#Display the system time zone
+echo Time Zone Information >> timezone.txt
+timedatectl >> timezone.txt
+
+####----User Accounts----####
+#Display all user accounts configured on the system 
+echo User Accounts >> useraccounts.txt
+cat /etc/passwd >> useraccounts.txt
+
+####----Scheduled Tasks----####
+#List all scheduled task for the current user
+echo Scheduled Tasks >> scheduledtasks.txt
+crontab -l >> scheduledtasks.txt
+
+####----Directory Listings----####
+#List all folders, subfolders and files with full details
+echo Directory Listing >> dirlist.txt
+ls -aIRu >> dirlist.txt
+
+####----System Configuration----####
+#Collect CPU arch and hardware config information
+echo System Configuration >> sysconfig.txt
+lscpu >> sysconfig.txt
+
+####----Environment Variables----####
+#Capture all current environment variables set in this session
+echo Environment Variables >> envvars.txt
+env >> envvars.txt
+
+####----OS and Kernel Information----####
+#Display the operating system name and kernel version details
+echo OS and Kernel Information >> oskernel.txt
+uname -a >> oskernel.txt
+
+####----Event Logs----####
+#Collect system log
+echo Event Logs >> eventlogs.txt
+cat /var/log/syslog >> eventlogs.txt
+cat /var/log/auth.log >> eventlogs.txt
+cat /var/log/dmesg >> eventlogs.txt
+
+####----Login History----####
+#Display the history of all previous user logins and logouts
+echo Login History >> loginhistory.txt
+last >> loginhistory.txt
+
+####----Script End Time----####
+#Prints the end time to terminal
+echo Script end time: $dateandtime
+echo Script end time:$dateandtime >> case_info.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

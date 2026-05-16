@@ -1,0 +1,111 @@
+﻿#This is a PowerShell Script
+
+#Name: Dana 
+#Course: IT 432
+#Semester: Spring 2026
+#Assignment due: 03/08/2026
+
+#Record collection start time
+$edt = Get-Date
+Write-Host "Collection start time: $edt"
+Write-Host " "
+
+###----- Collection start time-----###
+#Records the date and time the script began running
+Get-Date | Out-File Case_Info.txt
+
+###----- IP Address Information-----###
+#Collect detailed IP address configuration from all network adapters
+Write-Output "IP Address" | Out-File IP_Address.txt
+Get-NetIPAddress | Out-File IP_Address.txt -Append
+
+###----- DNS Cache-----###
+#Collects cached DNS entries which show recently visited domains
+Write-Output "DNS Cache" | Out-File DNS_cache.txt
+Get-DnsClientCache | Out-File DNS_cache.txt -Append
+
+###----- ARP Cache-----###
+#Collects ARP cache which maps IP addresses to MAC addresses 
+Write-Output "ARP Cache" | Out-File Arp.txt
+Get-NetNeighbor | Out-File Arp.txt -Append
+
+###----- Routing Table-----###
+#Collects the routing table showing how network traffic is directed 
+Write-Output "Routing Table" | Out-File Routing_Table.txt
+Get-NetRoute | Out-File Routing_Table.txt -Append
+
+###----- Running Processes-----###
+#Collects all currently running process on the system
+Write-Output "Running Processes"| Out-File Running_Processes.txt
+Get-Process | Out-File Running_Processes.txt -Append
+
+###----- Running Services-----###
+#Collects all services currently running on the system
+Write-Output "Running Services"| Out-File Running_Services.txt
+Get-Service | Out-File Running_Services.txt -Append
+
+###----- Open Ports-----###
+#Collects all open network ports and their current connections 
+Write-Output "Open Ports"| Out-File Open_Ports.txt
+Get-NetTCPConnection | Out-File Open_Ports.txt -Append
+
+###----- Logged On Users-----###
+#Collects information about users currently logged onto the system
+Write-Output "Logged On Users"| Out-File Logged_Users.txt
+Get-LocalUser | Out-File Logged_Users.txt -Append
+
+###----- Scheduled Tasks-----###
+#Collects all scheduled tasks configured on the system
+Write-Output "Schedule Task"| Out-File Schedule_Tasks.txt
+Get-ScheduledTask | Out-File Schedule_Tasks.txt -Append
+
+###----- Directory Listing-----###
+#Collects a directory listing of the C drive
+Write-Output "Directory Listing"| Out-File Directory.txt
+Get-ChildItem | Out-File Directory.txt -Append
+
+###----- System Information-----###
+#Collects detailed system configuration information
+Write-Output "System Information"| Out-File System_Info.txt
+Get-ComputerInfo | Out-File System_Info.txt -Append
+
+###----- Environment Variables-----###
+#Collects all environment variables set on the system
+Write-Output "Environment Variables"| Out-File Env_Variables.txt
+Get-ChildItem Env: | Out-File Env_Variables.txt -Append
+
+###----- Event Logs-----###
+#Collects system event log entries
+Write-Output "Event Logs"| Out-File Event_Logs.txt
+Get-EventLog -LogName System | Out-File Event_Logs.txt -Append
+
+###----- NetBIOS Cache-----###
+#Collects the NetBIOS name cache
+Write-Output "NetBIOS Cache"| Out-File NetBIOS.txt
+Get-NetNeighbor | Out-File NetBIOS.txt -Append
+
+###----- Command history-----###
+#Collects commands stored in memory
+Write-Output "Command History"| Out-File Command_History.txt
+Get-History | Out-File Command_History.txt -Append
+
+###----- Network Adapters-----###
+#Collects information about all network adapters
+Write-Output "Network Adapters"| Out-File Network_Adapters.txt
+Get-NetAdapter | Out-File Network_Adapters.txt -Append
+
+###----- OS version-----###
+#Collects the operating system version
+Write-Output "OS version"| Out-File OS_version.txt
+Get-ComputerInfo | Out-File OS_version.txt -Append
+
+###----- Time Zone-----###
+#Collects the current time zone setting of the system
+Write-Output "Time Zone" | Out-File TimeZone.txt
+Get-TimeZone | Out-File TimeZone.txt -Append
+
+###----- Collection end time-----###
+#Records the end time of when the script finishes
+$endTime = Get-Date
+Get-Date | Out-File Case_Info.txt -Append
+Write-Host "Collection end time: $endTime"
